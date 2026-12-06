@@ -44,7 +44,10 @@ $(document).ready(function() {
           $(details).each((index, element) =>
           {
               if (element.innerText.startsWith("DOCS_modelChunk "))
-                  zimmerDetails = JSON.parse(JSON.parse(element.innerText.split("DOCS_modelChunk = ")[1].split(';')[0]).chunk[0].s);
+              {
+                const doc = JSON.parse(element.innerText.split("DOCS_modelChunk = ")[1].split("; DOCS_modelChunkLoadStart")[0]);
+                zimmerDetails = JSON.parse(doc.parts[0].commands[0].s);
+              } 
           });          
         }
 
